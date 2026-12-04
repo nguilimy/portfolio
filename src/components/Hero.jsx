@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { profile } from '../config'
 import { useLanguage } from '../LanguageContext'
 import Socials from './Socials'
+import CvDownload from './CvDownload'
 import TechIcon from './TechIcon'
 import { logoFor } from '../logos'
 
@@ -63,7 +64,7 @@ export default function Hero() {
         <div className="hero-cta reveal d4">
           <a href="#projects" className="btn-gradient">{t.hero.viewProjects}</a>
           {profile.cv ? (
-            <a href={profile.cv} className="btn-ghost" download>{t.hero.cv}</a>
+            <CvDownload label={t.hero.cv} />
           ) : (
             <a href="#contact" className="btn-ghost">{t.hero.contactMe}</a>
           )}

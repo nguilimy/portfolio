@@ -43,6 +43,7 @@ export const profile = {
   // 📄 CV: put your PDF in the /public folder (e.g. public/cv.pdf), then set '/cv.pdf' here.
   //    Leave '' to hide the "Download CV" buttons.
   cv: '/cv.pdf',
+  cvFr: '/cv-fr.pdf', // French version (leave '' to hide the EN/FR choice)
   socials: {
     github: 'https://github.com/nguilimy',
     linkedin: 'https://www.linkedin.com/in/nguilimy-hamid-ahmat-brahim-40033b343',

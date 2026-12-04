@@ -3,6 +3,7 @@ import { profile, contactForm } from '../config'
 import { useLanguage } from '../LanguageContext'
 import { Mail } from './Icons'
 import Socials from './Socials'
+import CvDownload from './CvDownload'
 
 const empty = { name: '', email: '', message: '', botcheck: false }
 
@@ -65,7 +66,7 @@ export default function Contact() {
           <p className="contact-loc">📍 {profile.location}</p>
           <Socials />
           {profile.cv && (
-            <a className="btn-ghost contact-cv" href={profile.cv} download>{t.contact.cvBtn}</a>
+            <CvDownload className="contact-cv" label={t.contact.cvBtn} />
           )}
         </div>
 

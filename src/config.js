@@ -105,6 +105,15 @@ export const expertise = [
 // Horizontal-scroll project gallery
 export const projects = [
   {
+    name: 'SENTIMENT',
+    title: 'Sentiment Studio',
+    description: 'NLP web app that classifies Amazon product reviews as positive, neutral or negative using a hybrid TF-IDF ensemble, compared side-by-side with VADER, and deployed live on Streamlit Cloud.',
+    stack: ['Python', 'scikit-learn', 'NLTK', 'Streamlit', 'pandas'],
+    stats: [['Reviews', '10,261'], ['Accuracy', '90%'], ['Classes', '3']],
+    link: 'https://nguilimy-sentiment-studio-app-tqw90w.streamlit.app/',
+    code: 'https://github.com/nguilimy/sentiment-studio',
+  },
+  {
     name: 'SMART',
     title: 'Smart Delivery Logistics',
     description: 'Mobile logistics app: create shipments step-by-step, live tracking, fleet & vehicle management, alerts and a delivery dashboard.',

@@ -139,6 +139,20 @@ const ProjectCard = forwardRef(function ProjectCard({ pr, i }, ref) {
         <h3>{pr.title} <span className="pc-arrow">↗</span></h3>
         <p>{pr.description}</p>
         <div className="tags">{pr.stack.map((s) => <Tag key={s} name={s} />)}</div>
+        {pr.code && (
+          <div className="pc-links">
+            <span className="pc-live">● Live demo</span>
+            <span
+              role="link"
+              tabIndex={0}
+              className="pc-code"
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(pr.code, '_blank', 'noreferrer') }}
+              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); window.open(pr.code, '_blank', 'noreferrer') } }}
+            >
+              GitHub code ↗
+            </span>
+          </div>
+        )}
       </div>
     </a>
   )

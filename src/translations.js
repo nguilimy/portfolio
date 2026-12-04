@@ -26,7 +26,7 @@ export const translations = {
       desc: 'Tap the objects on my desk to discover my stack, my projects and my journey. Drag sideways to rotate the camera.',
       items: {
         monitor: { title: 'About me', text: "I'm Hamid, a web, mobile & full-stack developer based in Kigali, Rwanda. I build websites, mobile apps, APIs and data tools." },
-        laptop: { title: 'My projects', text: '6 featured projects, from mobile logistics to machine learning. Scroll down to explore them.' },
+        laptop: { title: 'My projects', text: '7 featured projects, from mobile logistics to machine learning. Scroll down to explore them.' },
         trophy: { title: 'Education', text: 'Computer Science & Data Science — Kigali Independent University (ULK)' },
         mug: { title: 'Fuel', text: 'Powered by coffee, curiosity and clean code ☕' },
         plant: { title: 'Growth', text: 'Always learning: web, mobile, cloud, data science and ML.' },
@@ -99,7 +99,7 @@ export const translations = {
       desc: 'Touchez les objets sur mon bureau pour découvrir mes technologies, mes projets et mon parcours. Glissez pour tourner la caméra.',
       items: {
         monitor: { title: 'À propos de moi', text: 'Je suis Hamid, développeur web, mobile et full-stack basé à Kigali, Rwanda. Je conçois des sites web, applications mobiles, APIs et outils data.' },
-        laptop: { title: 'Mes projets', text: '6 projets phares, de la logistique mobile au machine learning. Défilez vers le bas pour les explorer.' },
+        laptop: { title: 'Mes projets', text: '7 projets phares, de la logistique mobile au machine learning. Défilez vers le bas pour les explorer.' },
         trophy: { title: 'Formation', text: 'Informatique & Science des Données — Université Libre de Kigali (ULK)' },
         mug: { title: 'Énergie', text: 'Alimenté par le café, la curiosité et du code propre ☕' },
         plant: { title: 'Croissance', text: 'Toujours en apprentissage : web, mobile, cloud, data science et IA.' },
@@ -172,7 +172,7 @@ export const translations = {
       desc: 'انقر على الأشياء في مكتبي لتكتشف مهاراتي ومشاريعي ومسيرتي التعليمية. اسحب لتدوير المشهد ثلاثي الأبعاد.',
       items: {
         monitor: { title: 'عني', text: 'أنا حامد، مطور ويب وتطبيقات برمجية مقيم في كيغالي، رواندا. أقوم ببناء حلول برمجية متكاملة وأدوات ذكية للبيانات.' },
-        laptop: { title: 'مشاريعي', text: '٦ مشاريع مميزة تتراوح بين الخدمات اللوجستية وتطبيقات الذكاء الاصطناعي. مرر لأسفل للاستكشاف.' },
+        laptop: { title: 'مشاريعي', text: '٧ مشاريع مميزة تتراوح بين الخدمات اللوجستية وتطبيقات الذكاء الاصطناعي. مرر لأسفل للاستكشاف.' },
         trophy: { title: 'التعليم', text: 'علوم الحاسوب وهندسة البيانات — جامعة كيغالي المستقلة (ULK)' },
         mug: { title: 'الوقود', text: 'شغف مدفوع بالقهوة والفضول وكتابة كود نظيف وعالي الجودة ☕' },
         plant: { title: 'النمو', text: 'تعلم وتطوير مستمر: تقنيات الويب، التطبيقات، السحابية، وعلوم البيانات والذكاء الاصطناعي.' },

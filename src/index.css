@@ -842,6 +842,10 @@ img { display: block; max-width: 100%; }
 .pc-arrow { color: var(--pc); font-size: 16px; transition: transform 0.3s var(--ease); }
 .project-card:hover .pc-arrow { transform: translate(3px, -3px); }
 .pc-info p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.pc-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; font-size: 13px; }
+.pc-live { color: #22c55e; font-weight: 600; }
+.pc-code { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-2); color: var(--pc); cursor: pointer; transition: border-color 0.2s; }
+.pc-code:hover, .pc-code:focus-visible { border-color: var(--pc); outline: none; }
 .projects-progress { position: absolute; left: clamp(16px, 5vw, 64px); right: clamp(16px, 5vw, 64px); bottom: 36px; height: 2px; background: var(--border); }
 .projects-progress span { display: block; height: 100%; background: var(--grad); transform-origin: left; transform: scaleX(0); }
 

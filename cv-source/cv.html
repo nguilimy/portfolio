@@ -94,10 +94,43 @@
   .cert b { display: block; font-size: 8.6pt; color: var(--ink); }
   .cert small { color: var(--muted); font-size: 7.6pt; }
   .b-duo { background: #58cc02; } .b-dc { background: #03ef62; color: #05192d !important; } .b-da { background: linear-gradient(135deg, #f59e0b, #ef4444); } .b-iot { background: linear-gradient(135deg, var(--accent), var(--accent-2)); } .b-en { background: linear-gradient(135deg, #1d4ed8, #0ea5e9); } .b-kg { background: #20beff; } .b-mdb { background: #00684a; font-size: 5.6pt !important; }
+  /* ── One-page compaction ── */
+  body { font-size: 8.7pt; line-height: 1.4; }
+  aside { padding-top: 10mm; }
+  main { padding-top: 10mm; }
+  .photo { width: 30mm; height: 30mm; margin-bottom: 4mm; }
+  aside h3 { margin: 4.5mm 0 2.4mm; font-size: 9pt; }
+  .contact { gap: 1.7mm; font-size: 8pt; }
+  .skill-group { margin-bottom: 2mm; }
+  .chips { gap: 1mm; }
+  .chips span { font-size: 7.3pt; padding: 0.4mm 1.8mm; }
+  .lang { gap: 1.8mm; font-size: 8pt; }
+  .soft { gap: 1mm; font-size: 8pt; }
+  header h1 { font-size: 23pt; }
+  section { margin-top: 4.2mm; }
+  h2 { margin-bottom: 2.4mm; font-size: 10pt; }
+  .item { margin-bottom: 2.6mm; }
+  .item h4 { font-size: 9.3pt; }
+  .item ul { margin-top: 0.8mm; }
+  .item li { margin-bottom: 0.3mm; }
+  .certs { gap: 1.8mm 4mm; }
+  .more { margin-top: 3.5mm; padding: 2.6mm 4mm; font-size: 8.2pt; }
+  .page { grid-template-columns: 66mm 1fr; }
+  aside { padding-left: 7mm; padding-right: 6mm; }
+  body { font-size: 8.4pt; line-height: 1.38; }
+  main { padding-top: 9mm; padding-right: 10mm; padding-left: 9mm; }
+  aside { padding-top: 9mm; }
+  header h1 { font-size: 21pt; }
+  section { margin-top: 3.6mm; }
+  .item { margin-bottom: 2.2mm; }
+  .cert b { font-size: 8.2pt; }
+  .cert small { font-size: 7.3pt; }
+  .cert.wide { grid-column: 1 / -1; }
+  body { line-height: 1.32; }
+  main { padding-top: 8mm; }
 </style>
 </head>
 <body>
-<!-- ═══════════ PAGE 1 ═══════════ -->
 <div class="page p1">
   <aside>
     <div class="photo"><img src="face.jpg" alt="Hamid Ahmat Brahim" /></div>
@@ -120,7 +153,18 @@
     <div class="skill-group"><b>Data Science &amp; AI</b><div class="chips"><span>Pandas</span><span>NumPy</span><span>scikit-learn</span><span>Machine Learning</span><span>Data Visualization</span></div></div>
     <div class="skill-group"><b>Cloud, DevOps &amp; Tools</b><div class="chips"><span>Git &amp; GitHub</span><span>Docker</span><span>GitHub Actions</span><span>AWS</span><span>Azure</span><span>Render</span><span>Vercel</span><span>Postman</span><span>MS Office</span></div></div>
 
-    
+
+    <h3>Languages</h3>
+    <div class="lang">
+      <div><div class="row"><span>Arabic</span><small>Fluent</small></div><div class="bar"><i style="width:95%"></i></div></div>
+      <div><div class="row"><span>French</span><small>Fluent</small></div><div class="bar"><i style="width:92%"></i></div></div>
+      <div><div class="row"><span>English</span><small>Professional · DET certified</small></div><div class="bar"><i style="width:80%"></i></div></div>
+    </div>
+
+    <h3>Soft Skills</h3>
+    <ul class="soft">
+      <li>Communication</li><li>Teamwork &amp; collaboration</li><li>Problem-solving</li><li>Adaptability</li><li>Time management</li>
+    </ul>
   </aside>
   <main>
     <header>
@@ -179,81 +223,21 @@
       </div>
       <div class="item">
         <div class="top"><h4>Primary School</h4><span class="date">2010 – 2016</span></div>
-        <div class="org">Faya-Largeau (2010 – 2011) &amp; Abéché (2012 – 2016), Chad</div>
+        <div class="org">École du Centre A, Faya-Largeau (2010 – 2011) &amp; École du Centre, Abéché (2012 – 2016), Chad</div>
       </div>
     </section>
-    <span class="pnum">1 / 2</span>
-  </main>
-</div>
-
-<!-- ═══════════ PAGE 2 ═══════════ -->
-<div class="page p2">
-  <aside>
-    <div class="mini-name">HAMID AHMAT<br><span>BRAHIM</span></div>
-    <div class="mini-role">Web, Mobile &amp; Full-Stack Developer</div>
-    <h3>Languages</h3>
-    <div class="lang">
-      <div><div class="row"><span>Arabic</span><small>Fluent</small></div><div class="bar"><i style="width:95%"></i></div></div>
-      <div><div class="row"><span>French</span><small>Fluent</small></div><div class="bar"><i style="width:92%"></i></div></div>
-      <div><div class="row"><span>English</span><small>Professional · DET certified</small></div><div class="bar"><i style="width:80%"></i></div></div>
-    </div>
-
-    <h3>Soft Skills</h3>
-    <ul class="soft">
-      <li>Communication</li><li>Teamwork &amp; collaboration</li><li>Problem-solving</li><li>Adaptability</li><li>Time management</li>
-    </ul>
-  
-  </aside>
-  <main>
-    <section style="margin-top:0"><h2><span class="n">04</span>Projects</h2>
-      <div class="projects">
-        <div class="proj">
-          <h4>Smart Delivery Logistics <small>Mobile app</small></h4>
-          <p>Logistics app with step-by-step shipment creation, live tracking, fleet &amp; vehicle management and alerts.</p>
-          <div class="stack"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Zustand</span></div>
-        </div>
-        <div class="proj">
-          <h4>FinFlow <small>Mobile + API</small></h4>
-          <p>Personal finance app with secure authentication and dashboard, backed by a Python API (JWT), deployed on Render.</p>
-          <div class="stack"><span>Expo Router</span><span>NativeWind</span><span>Python</span><span>JWT</span></div>
-        </div>
-        <div class="proj">
-          <h4>Spam Detection (MLOps) <small>Machine learning</small></h4>
-          <p>SMS spam classifier (Naive Bayes) served with Flask, containerised with Docker and deployed to AWS/Azure via CI/CD.</p>
-          <div class="stack"><span>scikit-learn</span><span>Flask</span><span>Docker</span><span>GitHub Actions</span></div>
-        </div>
-        <div class="proj">
-          <h4>Auth &amp; Notifications API <small>Backend</small></h4>
-          <p>REST API with JWT &amp; Google OAuth login, email (Nodemailer) and SMS (Twilio) notifications, documented with Swagger.</p>
-          <div class="stack"><span>Node.js</span><span>Express</span><span>MySQL</span><span>Swagger</span></div>
-        </div>
-        <div class="proj">
-          <h4>Bank Management System <small>Database app</small></h4>
-          <p>Database-backed banking application for managing customer accounts and transactions.</p>
-          <div class="stack"><span>SQL</span><span>Database design</span></div>
-        </div>
-        <div class="proj">
-          <h4>React + Node CRUD <small>Full-stack</small></h4>
-          <p>Full-stack CRUD application with a React (Vite) frontend and an Express + MongoDB REST API.</p>
-          <div class="stack"><span>React</span><span>Express</span><span>MongoDB</span></div>
-        </div>
-      </div>
-    
-      <div class="more">More projects and source code on <a href="https://github.com/nguilimy">github.com/nguilimy</a>, and the live portfolio at <a href="https://hamid-ahmat.vercel.app">hamid-ahmat.vercel.app</a>.</div>
-    </section>
-    <section><h2><span class="n">05</span>Certifications</h2>
+    <section><h2><span class="n">04</span>Certifications</h2>
       <div class="certs">
         <div class="cert"><span class="badge b-iot">IoT</span><div><b>Internship: Data, IoT &amp; Software Dev</b><small>IoT Pioneers Ltd · Jul – Aug 2026</small></div></div>
         <div class="cert"><span class="badge b-da">DA</span><div><b>Foundry Program: Software Engineering</b><small>DreamizeAfrica · May – Jun 2025</small></div></div>
         <div class="cert"><span class="badge b-en">EN</span><div><b>English Language Certificate</b><small>Kigali Universal Languages School · Sep 2023 – Apr 2024</small></div></div>
         <div class="cert"><span class="badge b-duo">DET</span><div><b>Duolingo English Test</b><small>Duolingo · English proficiency certificate</small></div></div>
-        <div class="cert"><span class="badge b-mdb">MDB</span><div><b>MongoDB Atlas</b><small>MongoDB · Course completion</small></div></div>
-        <div class="cert"><span class="badge b-kg">K</span><div><b>Kaggle Courses</b><small>Intro to Programming · Pandas · Intro to Machine Learning · Data Visualization</small></div></div>
-        <div class="cert"><span class="badge b-dc">DC</span><div><b>DataCamp Courses</b><small>Introduction to Python · Introduction to Programming · Pandas Foundations · Data Visualization · Intermediate Machine Learning</small></div></div>
+        <div class="cert wide"><span class="badge b-dc">DC</span><div><b>DataCamp Courses</b><small>Introduction to Python · Introduction to Programming · Pandas Foundations · Data Visualization · Intermediate Machine Learning</small></div></div>
       </div>
+      <div class="more">Explore featured projects &amp; source code at <a href="https://hamid-ahmat.vercel.app">hamid-ahmat.vercel.app</a> and <a href="https://github.com/nguilimy">github.com/nguilimy</a>.</div>
     </section>
-    <span class="pnum">2 / 2</span>
   </main>
 </div>
+
 </body>
 </html>

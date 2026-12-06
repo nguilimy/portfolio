@@ -3,11 +3,14 @@
 // ─────────────────────────────────────────────────────────────
 import photo from './assets/me.jpg' // seated photo (skills scene, desk monitor)
 import photoStanding from './assets/HMD-nobg.png' // standing cutout (hero)
+import shotSentiment from './assets/project-sentiment.webp' // live-site previews (link-preview style)
+import shotAfrilang from './assets/project-afrilang.webp'
 
 // 🎨 THEME COLOURS — change these two values to recolour the whole site
 // (buttons, gradients, glows, highlights, particles…). Works in dark & light mode.
 // Ready-made combos you can paste in:
-//   Emerald → Sky   : '#10b981', '#38bdf8'   (default)
+//   Aurora (violet → blue): '#a78bfa', '#60a5fa'   (default)
+//   Emerald → Sky   : '#10b981', '#38bdf8'
 //   Violet → Pink   : '#8b5cf6', '#ec4899'
 //   Orange → Amber  : '#f97316', '#f59e0b'
 //   Blue → Indigo   : '#3b82f6', '#6366f1'
@@ -20,8 +23,8 @@ export const contactForm = {
 }
 
 export const theme = {
-  accent: '#10b981',
-  accent2: '#38bdf8',
+  accent: '#a78bfa',
+  accent2: '#60a5fa',
 }
 
 export const profile = {
@@ -103,16 +106,27 @@ export const expertise = [
   },
 ]
 
-// Horizontal-scroll project gallery
+// Horizontal-scroll project gallery. Projects with `image` show a real preview of the live site.
 export const projects = [
   {
     name: 'SENTIMENT',
     title: 'Sentiment Studio',
-    description: 'NLP web app that classifies Amazon product reviews as positive, neutral or negative using a hybrid TF-IDF ensemble, compared side-by-side with VADER, and deployed live on Streamlit Cloud.',
+    description: 'NLP web app: upload any review dataset (JSON or CSV) and classify sentiment with a hybrid TF-IDF ensemble, compared side-by-side with VADER, then export the scored results. Live on Streamlit Cloud.',
     stack: ['Python', 'scikit-learn', 'NLTK', 'Streamlit', 'pandas'],
     stats: [['Reviews', '10,261'], ['Accuracy', '90%'], ['Classes', '3']],
     link: 'https://nguilimy-sentiment-studio-app-tqw90w.streamlit.app/',
     code: 'https://github.com/nguilimy/sentiment-studio',
+    image: shotSentiment,
+  },
+  {
+    name: 'AFRILANG',
+    title: 'African Language Classifier',
+    description: 'Zero- and few-shot classifier for news and SMS in about 60 African languages and 10 Arabic varieties. Adapts XLM-R, AfriBERTa and PuoBERTa with LoRA, translates with NLLB, served by FastAPI + Docker on AWS.',
+    stack: ['Python', 'PyTorch', 'Transformers', 'FastAPI', 'Docker'],
+    stats: [['Languages', '63'], ['Trained', '< 1%'], ['Method', 'LoRA']],
+    link: 'https://african-language-classifier.duckdns.org',
+    code: 'https://github.com/nguilimy/african-language-classifier',
+    image: shotAfrilang,
   },
   {
     name: 'SMART',
@@ -147,14 +161,6 @@ export const projects = [
     link: 'https://github.com/nguilimy/BackEnd',
   },
   {
-    name: 'CRUD',
-    title: 'React + Node CRUD',
-    description: 'Full-stack CRUD application with a React (Vite) frontend and an Express + MongoDB (Mongoose) REST API.',
-    stack: ['React', 'Vite', 'Express', 'MongoDB'],
-    stats: [['Create', 'POST'], ['Update', 'PUT'], ['Delete', 'DEL']],
-    link: 'https://github.com/nguilimy/REACT-NODE-CRUD',
-  },
-  {
     name: 'E-SHOP',
     title: 'E-Shop',
     description: 'Responsive e-commerce storefront with product listings and cart interactions built in vanilla HTML, CSS & JavaScript.',
@@ -164,14 +170,14 @@ export const projects = [
   },
 ]
 
-// Floating avatars in the "What Clients Say" section.
-export const showTestimonials = true
-// ⚠ PLACEHOLDERS — replace with real quotes from teachers, classmates or clients before publishing.
-export const testimonials = [
-  { initials: 'AB', name: 'Placeholder Name', role: 'Lecturer, ULK', color: '#7c3aed', quote: 'Replace this with a real quote from a lecturer or mentor.' },
-  { initials: 'CD', name: 'Placeholder Name', role: 'Classmate', color: '#0ea5e9', quote: 'Replace this with a real quote from a teammate you built a project with.' },
-  { initials: 'EF', name: 'Placeholder Name', role: 'Client', color: '#db2777', quote: 'Replace this with feedback from someone you built something for.' },
-  { initials: 'GH', name: 'Placeholder Name', role: 'Team Lead', color: '#e11d48', quote: 'Replace this with a real quote.' },
-  { initials: 'IJ', name: 'Placeholder Name', role: 'Hackathon teammate', color: '#2563eb', quote: 'Replace this with a real quote.' },
-  { initials: 'KL', name: 'Placeholder Name', role: 'Mentor', color: '#d97706', quote: 'Replace this with a real quote.' },
+// Floating bubbles in the "Highlights" section (text lives in src/translations.js → highlights.items,
+// in the same order). Set showHighlights to false to hide the section.
+export const showHighlights = true
+export const highlights = [
+  { emoji: '🌍', color: '#7c3aed' },
+  { emoji: '🧠', color: '#2563eb' },
+  { emoji: '🚀', color: '#db2777' },
+  { emoji: '🎓', color: '#0891b2' },
+  { emoji: '🔌', color: '#d97706' },
+  { emoji: '📱', color: '#059669' },
 ]

@@ -8,7 +8,7 @@ import './index.css'
 // Apply the theme colours from localStorage (or fallback to config.js)
 const root = document.documentElement
 try {
-  const saved = localStorage.getItem('portfolio-color-theme')
+  const saved = localStorage.getItem('portfolio-accent')
   if (saved) {
     const parsed = JSON.parse(saved)
     if (parsed?.accent && parsed?.accent2) {

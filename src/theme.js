@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 export const colorThemes = [
+  { id: 'aurora', name: 'Aurora', accent: '#a78bfa', accent2: '#60a5fa' },
   { id: 'emerald', name: 'Emerald', accent: '#10b981', accent2: '#38bdf8' },
   { id: 'violet', name: 'Violet', accent: '#8b5cf6', accent2: '#ec4899' },
   { id: 'orange', name: 'Orange', accent: '#f97316', accent2: '#f59e0b' },
@@ -31,7 +32,7 @@ export function useTheme() {
 export function useColorTheme() {
   const [currentColor, setCurrentColor] = useState(() => {
     try {
-      const saved = localStorage.getItem('portfolio-color-theme')
+      const saved = localStorage.getItem('portfolio-accent')
       if (saved) {
         const parsed = JSON.parse(saved)
         const match = colorThemes.find((t) => t.id === parsed.id)
@@ -47,7 +48,7 @@ export function useColorTheme() {
     root.style.setProperty('--accent', themeObj.accent)
     root.style.setProperty('--accent-2', themeObj.accent2)
     try {
-      localStorage.setItem('portfolio-color-theme', JSON.stringify(themeObj))
+      localStorage.setItem('portfolio-accent', JSON.stringify(themeObj))
     } catch {}
     window.dispatchEvent(new Event('themechange'))
   }

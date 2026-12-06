@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile, testimonials } from '../config'
+import { profile, highlights } from '../config'
 import { cssVar, hexToRgb } from '../hooks'
 import { useLanguage } from '../LanguageContext'
 
+// Spread around the {HA} monogram: corners, top middle and bottom middle
 const bubblePos = [
-  { x: 4, y: 18 }, { x: 88, y: 10 }, { x: 2, y: 70 },
-  { x: 36, y: 72 }, { x: 54, y: 62 }, { x: 24, y: 86 },
+  { x: 3, y: 12 }, { x: 46, y: 2 }, { x: 90, y: 10 },
+  { x: 92, y: 78 }, { x: 50, y: 86 }, { x: 4, y: 76 },
 ]
 
 /**
  * Pixel-particle monogram that scatters away from the cursor/finger,
- * with floating client avatars. Only animates while on screen.
+ * with floating highlight bubbles around it. Only animates while on screen.
  */
 export default function Testimonials() {
   const canvasRef = useRef(null)
@@ -128,41 +129,44 @@ export default function Testimonials() {
     }
   }, [])
 
-  const tData = testimonials[active]
   const { t } = useLanguage()
+  const items = t.highlights.items
+  const cur = items[active]
+  const style = highlights[active]
 
   return (
-    <section id="testimonials" className="section testimonials">
+    <section id="highlights" className="section highlights">
       <div className="section-head reveal">
-        <span className="eyebrow">{t.testimonials.eyebrow}</span>
-        <h2 className="section-title grad-text">{t.testimonials.title}</h2>
-        <p className="section-sub">{t.testimonials.sub}</p>
+        <span className="eyebrow">{t.highlights.eyebrow}</span>
+        <h2 className="section-title grad-text">{t.highlights.title}</h2>
+        <p className="section-sub">{t.highlights.sub}</p>
       </div>
 
       <div className="t-stage">
         <canvas ref={canvasRef} className="t-canvas" />
-        {testimonials.map((tm, i) => {
+        {highlights.map((h, i) => {
           const pos = bubblePos[i % bubblePos.length]
           return (
             <button
               key={i}
               className={`t-bubble ${i === active ? 'on' : ''}`}
-              style={{ left: `${pos.x}%`, top: `${pos.y}%`, background: tm.color, animationDelay: `${i * -1.4}s` }}
+              style={{ left: `${pos.x}%`, top: `${pos.y}%`, '--bc': h.color, animationDelay: `${i * -1.4}s` }}
               onClick={() => setActive(i)}
               onMouseEnter={() => setActive(i)}
-              aria-label={`Show testimonial from ${tm.name}`}
+              aria-label={items[i]?.title}
+              aria-pressed={i === active}
             >
-              {tm.initials}
+              <span aria-hidden>{h.emoji}</span>
             </button>
           )
         })}
       </div>
 
-      <figure className="t-quote" key={active}>
-        <blockquote>“{tData.quote}”</blockquote>
+      <figure className="t-quote" key={active} style={{ '--bc': style.color }} aria-live="polite">
+        <span className="t-avatar" aria-hidden>{style.emoji}</span>
         <figcaption>
-          <span className="t-avatar" style={{ background: tData.color }}>{tData.initials}</span>
-          <span><strong>{tData.name}</strong><small>{tData.role}</small></span>
+          <strong>{cur.title}</strong>
+          <p>{cur.text}</p>
         </figcaption>
       </figure>
     </section>

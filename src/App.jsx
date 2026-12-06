@@ -6,13 +6,14 @@ import Hero from './components/Hero'
 import AboutScene from './components/AboutScene'
 import Expertise from './components/Expertise'
 import Projects from './components/Projects'
+import Journey from './components/Journey'
 import Testimonials from './components/Testimonials'
 import Contact from './components/Contact'
 import AvatarTraveler from './components/AvatarTraveler'
 import { LanguageProvider } from './LanguageContext'
 import { useReveal } from './hooks'
 import { initSmoothScroll } from './smooth'
-import { showTestimonials } from './config'
+import { showHighlights } from './config'
 
 function Site() {
   useReveal()
@@ -25,7 +26,8 @@ function Site() {
         <AboutScene />
         <Expertise />
         <Projects />
-        {showTestimonials && <Testimonials />}
+        <Journey />
+        {showHighlights && <Testimonials />}
         <Contact />
       </main>
       <AvatarTraveler />

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { profile, showTestimonials } from '../config'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { profile, showHighlights } from '../config'
 import { useTheme, useColorTheme } from '../theme'
 import { useLanguage } from '../LanguageContext'
 import { Sun, Moon, Palette } from './Icons'
@@ -15,14 +15,17 @@ export default function Navbar() {
   const [mode, toggleMode] = useTheme()
   const { currentColor, setColorTheme, colorThemes } = useColorTheme()
   const { lang, changeLang, t, translations } = useLanguage()
+  const linksRef = useRef(null)
+  const indRef = useRef(null)
 
   const links = [
     ['about', t.nav.about],
     ['skills', t.nav.skills],
     ['projects', t.nav.projects],
-    ['testimonials', t.nav.testimonials],
+    ['journey', t.nav.journey],
+    ['highlights', t.nav.highlights],
     ['contact', t.nav.contact],
-  ].filter(([id]) => showTestimonials || id !== 'testimonials')
+  ].filter(([id]) => showHighlights || id !== 'highlights')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -65,6 +68,24 @@ export default function Navbar() {
     return () => document.removeEventListener('click', onDocClick)
   }, [])
 
+  // Glass pill that glides under the active link
+  useLayoutEffect(() => {
+    const nav = linksRef.current
+    const ind = indRef.current
+    if (!nav || !ind) return
+    const place = () => {
+      const a = nav.querySelector('a.active')
+      if (!a) { ind.style.opacity = '0'; return }
+      ind.style.opacity = '1'
+      ind.style.width = `${a.offsetWidth}px`
+      ind.style.transform = `translate3d(${a.offsetLeft}px, 0, 0)`
+    }
+    place()
+    document.fonts?.ready.then(place)
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
+  }, [active, lang])
+
   const close = () => {
     window.__lenis?.start()
     setOpen(false)
@@ -76,9 +97,10 @@ export default function Navbar() {
         <a href="#home" className="nav-logo" onClick={close}>
           <Logo size={24} />
         </a>
-        <nav className="nav-links" aria-label="Main">
+        <nav className="nav-links" aria-label="Main" ref={linksRef}>
+          <span className="nav-ind" ref={indRef} aria-hidden />
           {links.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>
+            <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'true' : undefined}>
               {label}
             </a>
           ))}

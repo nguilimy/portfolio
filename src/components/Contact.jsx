@@ -5,6 +5,12 @@ import { Mail } from './Icons'
 import Socials from './Socials'
 import CvDownload from './CvDownload'
 
+const Pin = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" />
+  </svg>
+)
+
 const empty = { name: '', email: '', message: '', botcheck: false }
 
 export default function Contact() {
@@ -62,8 +68,15 @@ export default function Contact() {
       <div className="contact-grid">
         <div className="contact-left reveal d2">
           <p>{t.contact.sub}</p>
-          <a className="contact-mail" href={`mailto:${profile.email}`}><Mail /> {profile.email}</a>
-          <p className="contact-loc">📍 {profile.location}</p>
+          <a className="contact-card" href={`mailto:${profile.email}`}>
+            <span className="cc-icon"><Mail /></span>
+            <span className="cc-text"><small>{t.contact.emailLabel}</small><b>{profile.email}</b></span>
+            <span className="cc-arrow" aria-hidden>↗</span>
+          </a>
+          <div className="contact-card">
+            <span className="cc-icon"><Pin /></span>
+            <span className="cc-text"><small>{t.contact.locationLabel}</small><b>{profile.location}</b></span>
+          </div>
           <Socials />
           {profile.cv && (
             <CvDownload className="contact-cv" label={t.contact.cvBtn} />
@@ -71,9 +84,11 @@ export default function Contact() {
         </div>
 
         <form className="contact-form reveal d3" onSubmit={submit}>
-          <input required name="name" autoComplete="name" placeholder={t.contact.namePlaceholder} value={form.name} onChange={set('name')} />
-          <input required name="email" type="email" autoComplete="email" placeholder={t.contact.emailPlaceholder} value={form.email} onChange={set('email')} />
-          <textarea required name="message" rows={5} placeholder={t.contact.msgPlaceholder} value={form.message} onChange={set('message')} />
+          <div className="form-row">
+            <input required name="name" autoComplete="name" aria-label={t.contact.namePlaceholder} placeholder={t.contact.namePlaceholder} value={form.name} onChange={set('name')} />
+            <input required name="email" type="email" autoComplete="email" aria-label={t.contact.emailPlaceholder} placeholder={t.contact.emailPlaceholder} value={form.email} onChange={set('email')} />
+          </div>
+          <textarea required name="message" rows={6} aria-label={t.contact.msgPlaceholder} placeholder={t.contact.msgPlaceholder} value={form.message} onChange={set('message')} />
           {/* spam trap: invisible to people */}
           <input type="checkbox" name="botcheck" className="hp-field" tabIndex={-1} autoComplete="off" checked={form.botcheck} onChange={set('botcheck')} />
           <button className={`btn-gradient ${status}`} type="submit" disabled={status === 'sending'}>{label}</button>

@@ -1,7 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { cssVar } from '../hooks'
 
-/** Fixed starfield + subtle grid + soft glows. Lightweight: no CSS blur filters, few stars. */
+/**
+ * Fixed backdrop: slow-drifting aurora light (violet / indigo / blue + the theme accent),
+ * a faint grid, a sparse starfield and a film-grain layer.
+ * Lightweight: the aurora is plain radial gradients moved with transforms (no blur filters).
+ */
 export default function Background() {
   const ref = useRef(null)
 
@@ -69,10 +73,16 @@ export default function Background() {
 
   return (
     <div className="bg" aria-hidden>
+      <div className="bg-aurora">
+        <i className="au a1" />
+        <i className="au a2" />
+        <i className="au a3" />
+        <i className="au a4" />
+      </div>
       <div className="bg-grid" />
-      <div className="bg-glow g1" />
-      <div className="bg-glow g2" />
       <canvas ref={ref} />
+      <div className="bg-grain" />
+      <div className="bg-vignette" />
     </div>
   )
 }

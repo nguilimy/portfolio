@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { profile } from '../config'
+import { profile, projects } from '../config'
 import { useLanguage } from '../LanguageContext'
 import Socials from './Socials'
 import CvDownload from './CvDownload'
@@ -17,6 +17,17 @@ const floaters = [
   { n: 'MongoDB',    x: -6,  y: 78, d: 0.9, z: 20 },
   { n: 'Docker',     x: 42,  y: -6, d: 1.5, z: 16 },
 ]
+
+const Cap = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M22 9 12 4 2 9l10 5 10-5Z" /><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5" /><path d="M22 9v6" />
+  </svg>
+)
+const Pin = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" />
+  </svg>
+)
 
 export default function Hero() {
   const stage = useRef(null)
@@ -53,9 +64,9 @@ export default function Hero() {
           <span className="dot" /> {t.hero.status}
         </div>
         <h1 className="hero-name reveal d1">
-          {profile.firstName}
+          <span className="hero-first">{profile.firstName}</span>
           <br />
-          <span className="grad-text">{profile.lastName}</span>
+          <span className="grad-text hero-last">{profile.lastName}</span>
         </h1>
         <div className="hero-role reveal d2">
           <span className="line" /> {t.hero.role}
@@ -69,10 +80,22 @@ export default function Hero() {
             <a href="#contact" className="btn-ghost">{t.hero.contactMe}</a>
           )}
         </div>
+        <ul className="hero-stats reveal d5">
+          <li><strong>{String(projects.length).padStart(2, '0')}</strong><span>{t.hero.stats.projects}</span></li>
+          <li><strong>03</strong><span>{t.hero.stats.languages}</span></li>
+          <li><strong>{t.hero.stats.yearValue}</strong><span>{t.hero.stats.year}</span></li>
+        </ul>
         <Socials className="reveal d5" />
       </div>
 
       <div className="hero-stage" ref={stage}>
+        {/* Glass portal + orbit rings behind the photo */}
+        <div className="hero-halo" aria-hidden>
+          <span className="halo-glow" />
+          <span className="halo-disc" />
+          <span className="halo-ring r1"><i /></span>
+          <span className="halo-ring r2"><i /></span>
+        </div>
         {/* Empty slot: the floating photo (AvatarTraveler) is positioned here */}
         <div className="hero-portrait-wrap">
           <div className="hero-portrait" id="avatar-slot-hero" role="img" aria-label={`${profile.firstName} ${profile.lastName}`} />
@@ -87,6 +110,14 @@ export default function Hero() {
             <TechIcon name={f.n} size={28} />
           </span>
         ))}
+        <div className="hero-badge hb-study">
+          <span className="hb-icon"><Cap /></span>
+          <span className="hb-text">{t.hero.badgeStudy}</span>
+        </div>
+        <div className="hero-badge hb-loc">
+          <span className="hb-icon"><Pin /></span>
+          <span className="hb-text"><small>{t.hero.badgeBased}</small>{profile.location}</span>
+        </div>
       </div>
     </section>
   )

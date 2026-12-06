@@ -20,7 +20,7 @@ export function initSmoothScroll() {
     return () => document.removeEventListener('click', onTouchAnchor)
   }
 
-  const lenis = new Lenis({ lerp: 0.1, smoothWheel: true })
+  const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 })
   window.__lenis = lenis
 
   let raf = requestAnimationFrame(function loop(t) {

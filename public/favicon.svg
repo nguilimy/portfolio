@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#g)"/><path d="M12 14V34 M22 14V34 M12 24H29 M22 14L36 34" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1b6e"/><stop offset="1" stop-color="#0b0824"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#bg)"/>
+<rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="url(#hl)" stroke="#a78bfa" stroke-opacity=".45" stroke-width="1.5"/>
+<path transform="translate(5.000 39.849) scale(0.01514 -0.02524)" fill="url(#b)" d="M130 800H533V650H308Q308 637 316.0 616.0Q324 595 335.0 568.5Q346 542 354.0 512.0Q362 482 362 451Q362 403 320.5 371.0Q279 339 211.5 322.0Q144 305 64 301V321Q144 318 211.5 301.0Q279 284 320.5 252.0Q362 220 362 171Q362 140 354.0 110.0Q346 80 335.0 53.5Q324 27 316.0 6.0Q308 -15 308 -28H533V-178H130Q122 -131 132.0 -81.0Q142 -31 159.5 17.0Q177 65 191.0 105.0Q205 145 205 171Q205 215 166.5 238.0Q128 261 30 261V361Q128 361 166.5 384.0Q205 407 205 451Q205 477 191.0 517.0Q177 557 159.5 605.0Q142 653 132.0 703.5Q122 754 130 800Z"/>
+<path transform="translate(13.828 39.849) scale(0.01514 -0.02524)" fill="#ffffff" d="M284 419H988V229H284ZM960 640H1210V0H960ZM70 640H320V0H70Z"/>
+<path transform="translate(32.606 39.849) scale(0.01514 -0.02524)" fill="#ffffff" d="M234 97V247H918V97ZM10 0 439 640H717L1150 0H875L504 573H653L285 0Z"/>
+<path transform="translate(49.566 39.849) scale(0.01514 -0.02524)" fill="url(#b)" d="M418 451Q418 407 457.0 384.0Q496 361 593 361V261Q496 261 457.0 238.0Q418 215 418 171Q418 145 432.5 105.0Q447 65 464.0 17.0Q481 -31 491.0 -81.0Q501 -131 493 -178H90V-28H315Q315 -15 307.0 6.0Q299 27 288.0 53.5Q277 80 269.0 110.0Q261 140 261 171Q261 220 302.5 252.0Q344 284 412.0 301.0Q480 318 559 321V301Q480 305 412.0 322.0Q344 339 302.5 371.0Q261 403 261 451Q261 482 269.0 512.0Q277 542 288.0 568.5Q299 595 307.0 616.0Q315 637 315 650H90V800H493Q501 754 491.0 703.5Q481 653 464.0 605.0Q447 557 432.5 517.0Q418 477 418 451Z"/>
+</svg>

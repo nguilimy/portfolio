@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Hamid Ahmat | Web, Mobile & Full-Stack Developer</title>
     <meta name="description" content="Portfolio of Hamid Ahmat, Computer Science & Data Science student in Kigali building websites, mobile apps, APIs and ML projects." />
-    <meta name="theme-color" content="#070a10" />
+    <meta name="theme-color" content="#07061a" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Link preview (WhatsApp, LinkedIn, X, Facebook…). Site address comes from .env → VITE_SITE_URL -->
     <link rel="canonical" href="%VITE_SITE_URL%/" />
@@ -31,7 +32,7 @@
         if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
         document.documentElement.dataset.theme = t
 
-        var c = localStorage.getItem('portfolio-color-theme')
+        var c = localStorage.getItem('portfolio-accent')
         if (c) {
           var parsed = JSON.parse(c)
           if (parsed && parsed.accent && parsed.accent2) {

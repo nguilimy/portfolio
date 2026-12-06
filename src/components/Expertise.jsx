@@ -31,6 +31,7 @@ export default function Expertise() {
                 ))}
               </div>
             </div>
+            <span className="bento-num" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
             <h3>{e.title}</h3>
             <p>{e.text}</p>
             {e.size === 'wide' && (

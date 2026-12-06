@@ -6,6 +6,7 @@ import { Tag } from './TechIcon'
 
 const n = projects.length
 const pad = (v) => String(v).padStart(2, '0')
+const host = (url) => { try { return new URL(url).hostname } catch { return url } }
 const slug = (t) => t.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '')
 
 /** Desktop: pinned horizontal gallery driven by vertical scroll. Mobile: native swipe carousel. */
@@ -118,7 +119,13 @@ const ProjectCard = forwardRef(function ProjectCard({ pr, i }, ref) {
       className={`project-card ${i % 2 ? 'alt' : ''}`}
     >
       <div className="pc-browser" aria-hidden>
-        <div className="pc-bar"><i /><i /><i /><span>{slug(pr.title)}.app</span></div>
+        <div className="pc-bar"><i /><i /><i /><span>{pr.image ? host(pr.link) : `${slug(pr.title)}.app`}</span></div>
+        {pr.image ? (
+          <div className="pc-shot">
+            <img src={pr.image} alt="" decoding="async" width="1200" height="630" />
+            <span className="pc-shot-live"><i /> Live</span>
+          </div>
+        ) : (
         <div className="pc-screen">
           <div className="pc-side" />
           <div className="pc-main">
@@ -134,6 +141,7 @@ const ProjectCard = forwardRef(function ProjectCard({ pr, i }, ref) {
             </div>
           </div>
         </div>
+        )}
       </div>
       <div className="pc-info">
         <h3>{pr.title} <span className="pc-arrow">↗</span></h3>

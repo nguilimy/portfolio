@@ -5,6 +5,7 @@ import photo from './assets/me.jpg' // seated photo (skills scene, desk monitor)
 import photoStanding from './assets/HMD-nobg.png' // standing cutout (hero)
 import shotSentiment from './assets/project-sentiment.webp' // live-site previews (link-preview style)
 import shotAfrilang from './assets/project-afrilang.webp'
+import shotNajda from './assets/project-najda.webp'
 
 // 🎨 THEME COLOURS — change these two values to recolour the whole site
 // (buttons, gradients, glows, highlights, particles…). Works in dark & light mode.
@@ -117,6 +118,15 @@ export const projects = [
     link: 'https://sentiment-studio-ahrd.onrender.com/',
     code: 'https://github.com/nguilimy/sentiment-studio',
     image: shotSentiment,
+  },
+  {
+    name: 'NAJDA',
+    title: 'Najda AI',
+    description: 'Final-year research prototype: an offline-first IoT system designed to detect motorcycle and car accidents with on-device TinyML, estimate severity and send separate medical and police alerts. Operators follow incidents on a live map dashboard (sign-in required).',
+    stack: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'TensorFlow', 'ESP32'],
+    stats: [['Vehicles', 'Moto + car'], ['Alerts', '2 channels'], ['Severity', '3 levels']],
+    link: 'https://nadjda-ai.vercel.app',
+    image: shotNajda,
   },
   {
     name: 'AFRILANG',

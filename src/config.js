@@ -111,10 +111,10 @@ export const projects = [
   {
     name: 'SENTIMENT',
     title: 'Sentiment Studio',
-    description: 'NLP web app: upload any review dataset (JSON or CSV) and classify sentiment with a hybrid TF-IDF ensemble, compared side-by-side with VADER, then export the scored results. Live on Streamlit Cloud.',
-    stack: ['Python', 'scikit-learn', 'NLTK', 'Streamlit', 'pandas'],
+    description: 'Full-stack NLP web app: analyze live text or upload CSV, JSON, PDF, ODT and TXT files. A hybrid TF-IDF ensemble, compared with VADER, scores sentiment with confidence levels in an interactive dashboard. React + FastAPI, deployed with Docker on Render.',
+    stack: ['React', 'TypeScript', 'FastAPI', 'scikit-learn', 'Docker'],
     stats: [['Reviews', '10,261'], ['Accuracy', '90%'], ['Classes', '3']],
-    link: 'https://nguilimy-sentiment-studio-app-tqw90w.streamlit.app/',
+    link: 'https://sentiment-studio-ahrd.onrender.com/',
     code: 'https://github.com/nguilimy/sentiment-studio',
     image: shotSentiment,
   },
